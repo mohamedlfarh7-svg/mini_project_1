@@ -1,0 +1,69 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int i;
+    float note[100],moyenne,totale_notes,plus_note,mois_note ;
+
+    printf("les notes de etudiant :\n");
+    printf("-------------------------------------------------------\n");
+    for(i=1;i<=5;i++){
+        printf("entere la note %d : ",i);
+        scanf("%f",&note[i]);
+    }
+    totale_notes = 0 ;
+    moyenne = 0;
+    for(i=1;i<=5;i++){
+        totale_notes = totale_notes + note[i] ;
+        moyenne = totale_notes /5;
+    }
+    printf("la totale des note = %.2f \n",totale_notes);
+    printf("la moyenne des note = %.2f \n",moyenne);
+
+    plus_note = note[1];
+    mois_note = note[1];
+
+    for(i=2;i<=5;i++){
+        if(plus_note<note[i])
+            plus_note=note[i];
+        if(mois_note>note[i])
+            mois_note=note[i];
+
+    }
+    printf("la plus grand note = %.2f \n",plus_note);
+    printf("la mois petit note = %.2f \n",mois_note);
+
+    if (moyenne>=90){
+        printf("mention excellent\n");
+
+    }
+    else if (moyenne>=80 && moyenne<=89){
+        printf("mention tres bien\n");
+
+    }
+    else if (moyenne>=70 && moyenne<=79){
+        printf("mention  bien\n");
+
+    }
+    else if (moyenne>=60 && moyenne<=69){
+        printf("mention  passable\n");
+
+    }
+    else{
+        printf("mention echec");
+    }
+    for(i=1;i<=5;i++){
+        printf("la note %d = %.2f",i,note[i]);
+        printf("\n");
+    }
+    printf("la totale des note = %.2f \n",totale_notes);
+    printf("la moyenne des note = %.2f \n",moyenne);
+
+    if (moyenne>=50)
+        printf("reussi");
+    else
+        printf("echoue");
+
+    return 0;
+}
